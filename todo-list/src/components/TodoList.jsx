@@ -47,6 +47,20 @@ function TodoList({ projectName }) {
     const completedTasks = tasks.filter(task => task.completed).length;
     const allTasks = tasks.length;
 
+    const saveTask = (id) => {
+        if(!editingTitle.trim()) return;
+
+        setTasks(prev =>
+            prev.map(task => {
+                return task.id === id
+                    ? { ...task, title: editingTitle.trim() }
+                    : task
+            })
+        )
+        setEditingId(null);
+        editingTitle('');
+    }
+
     return (
         <div className="todo-container">
             <h1 className="todo-title">{projectName}</h1>
@@ -77,11 +91,16 @@ function TodoList({ projectName }) {
                         <div className="task-info">
                             {
                                 editingId === task.id ? (
-                                    <input
-                                        type="text"
-                                        value={editingTitle}
-                                        onChange={(event) => setEditingTitle(event.target.value)}
-                                    />
+                                    <>
+                                        <input
+                                            type="text"
+                                            value={editingTitle}
+                                            onChange={(event) => setEditingTitle(event.target.value)}
+                                        />
+
+                                        <button onClick={() => saveTask(task.id)}>Save</button>
+
+                                    </>
                                 ) : (
                                     <h2>Task: {task.title}</h2>
                                 )
